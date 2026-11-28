@@ -7,6 +7,7 @@ const { initWebSocket, getClientCount, getConnectedDevices } = require('./websoc
 const eventsRouter = require('./routes/events');
 const sessionsRouter = require('./routes/sessions');
 const networkRouter = require('./routes/network');
+const tagsRouter = require('./routes/tags');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -14,7 +15,7 @@ const PORT = process.env.PORT || 5000;
 app.use(
   cors({
     origin: '*',
-    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
   })
 );
@@ -33,6 +34,7 @@ app.use((req, res, next) => {
 app.use('/api/events', eventsRouter);
 app.use('/api/sessions', sessionsRouter);
 app.use('/api/network', networkRouter);
+app.use('/api/tags', tagsRouter);
 
 // Health & System status check
 app.get('/api/status', (req, res) => {

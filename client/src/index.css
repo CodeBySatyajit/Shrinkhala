@@ -30,10 +30,31 @@ code, pre, .font-mono {
   background: rgba(71, 85, 105, 1);
 }
 
-/* Grid background pattern */
+/* ─── Pointer Flow Animation ───────────────────────────────────────────── */
+
+@keyframes pointer-flow {
+  0%   { transform: translateX(-6px); opacity: 0.3; }
+  50%  { opacity: 1; }
+  100% { transform: translateX(18px); opacity: 0.2; }
+}
+
+.animate-pointer-flow {
+  animation: pointer-flow 1.4s ease-in-out infinite;
+}
+
+@keyframes node-highlight-ring {
+  0%, 100% { opacity: 0.75; }
+  50%       { opacity: 1; }
+}
+
+.animate-highlight-ring {
+  animation: node-highlight-ring 1s ease-in-out infinite;
+}
+
+/* ─── Grid background pattern ──────────────────────────────────────────── */
 .bg-grid-pattern {
   background-size: 32px 32px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }

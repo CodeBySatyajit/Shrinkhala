@@ -33,6 +33,11 @@ export const EventLogPanel = ({ logs, onClear }) => {
         return 'text-sky-400 bg-sky-500/10 border-sky-500/30';
       case 'snapshot':
         return 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+      case 'warning':
+      case 'invalid':
+      case 'invalid_move':
+      case 'error':
+        return 'text-amber-300 bg-amber-500/20 border-amber-500/50 shadow-sm shadow-amber-500/20 animate-pulse';
       default:
         return 'text-slate-400 bg-slate-500/10 border-slate-500/30';
     }

@@ -6,9 +6,48 @@ const EventSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      enum: ['snapshot', 'push', 'pop', 'enqueue', 'dequeue', 'insert', 'remove', 'structure']
+      enum: [
+        'snapshot',
+        'push',
+        'pop',
+        'enqueue',
+        'dequeue',
+        'insert',
+        'remove',
+        'structure',
+        'warning',
+        'invalid',
+        'invalid_move',
+        'error',
+        'info'
+      ]
     },
     id: {
+      type: String,
+      default: null,
+      trim: true
+    },
+    message: {
+      type: String,
+      default: null,
+      trim: true
+    },
+    title: {
+      type: String,
+      default: null,
+      trim: true
+    },
+    line0: {
+      type: String,
+      default: null,
+      trim: true
+    },
+    line1: {
+      type: String,
+      default: null,
+      trim: true
+    },
+    source: {
       type: String,
       default: null,
       trim: true

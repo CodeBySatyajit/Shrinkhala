@@ -18,6 +18,7 @@ const eventsSequence = [
   { type: 'push', id: '20' },
   { type: 'push', id: '30' },
   { type: 'pop' },
+  { type: 'warning', title: 'INVALID MOVE', message: 'Take slot 2 only', source: 'ESP32' },
   { type: 'push', id: '40' },
   { type: 'push', id: '50' },
   { type: 'pop' },

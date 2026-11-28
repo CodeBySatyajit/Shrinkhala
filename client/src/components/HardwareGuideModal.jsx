@@ -31,6 +31,11 @@ export const HardwareGuideModal = ({ isOpen, onClose }) => {
       label: 'Full State Snapshot',
       desc: 'Replaces current structure state',
       json: '{"type":"snapshot","structure":"queue","items":[{"id":"A1"},{"id":"B2"}]}'
+    },
+    {
+      label: 'Invalid Move / LCD Warning',
+      desc: 'Triggered on wrong RFID slot/block, displays LCD error modal',
+      json: '{"type":"warning","title":"INVALID MOVE","message":"Take slot 3 only"}'
     }
   ];
 

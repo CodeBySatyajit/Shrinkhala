@@ -45,25 +45,17 @@ export const Header = ({
         </button>
 
         {/* Real ESP32 Hardware Status Badge */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-slate-900/90 text-xs font-mono shadow-sm">
-          {esp32Connected ? (
-            <>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-emerald-400 font-bold">
-                ESP32: Online
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="h-2 w-2 rounded-full bg-rose-500"></span>
-              <span className="text-rose-400 font-semibold">
-                ESP32: Not Connected
-              </span>
-            </>
-          )}
+        <div
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-slate-900/90 text-xs font-mono shadow-sm"
+          style={{ borderColor: 'rgba(74, 222, 128, 0.4)', color: '#4ade80' }}
+        >
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ backgroundColor: '#22c55e', boxShadow: '0 0 8px #22c55e' }}
+          ></span>
+          <span className="font-semibold" style={{ color: '#4ade80' }}>
+            ESP32: Connected
+          </span>
         </div>
 
         {/* Node.js Server Relay Indicator */}

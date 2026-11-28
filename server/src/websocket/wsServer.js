@@ -150,6 +150,22 @@ const handleIncomingEvent = async (event, sourceSocket = null) => {
     timestamp: timestamp
   };
 
+  if (event.message !== undefined && event.message !== null) {
+    normalizedEvent.message = String(event.message);
+  }
+  if (event.title !== undefined && event.title !== null) {
+    normalizedEvent.title = String(event.title);
+  }
+  if (event.line0 !== undefined && event.line0 !== null) {
+    normalizedEvent.line0 = String(event.line0);
+  }
+  if (event.line1 !== undefined && event.line1 !== null) {
+    normalizedEvent.line1 = String(event.line1);
+  }
+  if (event.source !== undefined && event.source !== null) {
+    normalizedEvent.source = String(event.source);
+  }
+
   if (event.items && Array.isArray(event.items)) {
     normalizedEvent.items = event.items;
   }
@@ -174,6 +190,11 @@ const handleIncomingEvent = async (event, sourceSocket = null) => {
         after: normalizedEvent.after,
         structure: normalizedEvent.structure,
         items: normalizedEvent.items,
+        message: normalizedEvent.message,
+        title: normalizedEvent.title,
+        line0: normalizedEvent.line0,
+        line1: normalizedEvent.line1,
+        source: normalizedEvent.source,
         timestamp: timestamp
       });
     } catch (dbErr) {
@@ -241,6 +262,7 @@ const simulationSteps = [
   { type: 'push', id: '20' },
   { type: 'push', id: '30' },
   { type: 'pop' },
+  { type: 'warning', title: 'INVALID MOVE', message: 'Take slot 2 only' },
   { type: 'push', id: '40' },
   { type: 'structure', structure: 'queue' },
   { type: 'snapshot', structure: 'queue', items: [{ id: 'A1' }, { id: 'B2' }] },

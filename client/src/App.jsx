@@ -6,6 +6,7 @@ import { EventLogPanel } from './components/EventLogPanel';
 import { HistoryModal } from './components/HistoryModal';
 import { HardwareGuideModal } from './components/HardwareGuideModal';
 import { Esp32WifiModal } from './components/Esp32WifiModal';
+import { InvalidMoveModal } from './components/InvalidMoveModal';
 import { useWebSocket } from './hooks/useWebSocket';
 import { useDataStructure } from './hooks/useDataStructure';
 
@@ -17,7 +18,11 @@ export function App() {
     lastAction,
     eventLogs,
     activeHighlightId,
+    invalidMovePopup,
+    triggerInvalidMove,
+    dismissInvalidMove,
     processEvent,
+    updateNodeData,
     clearLogs,
     clearAll
   } = useDataStructure('stack');
@@ -86,6 +91,7 @@ export function App() {
             items={items}
             activeHighlightId={activeHighlightId}
             lastAction={lastAction}
+            onUpdateNodeData={updateNodeData}
           />
         </section>
 
@@ -97,6 +103,7 @@ export function App() {
               structure={structure}
               onSetStructure={setStructure}
               onProcessEvent={processEvent}
+              onTriggerInvalidMove={triggerInvalidMove}
               items={items}
               onClear={clearAll}
               onSendOverWebSocket={sendWsMessage}
@@ -117,6 +124,10 @@ export function App() {
       </footer>
 
       {/* Modals */}
+      <InvalidMoveModal
+        popup={invalidMovePopup}
+        onClose={dismissInvalidMove}
+      />
       <Esp32WifiModal
         isOpen={isWifiModalOpen}
         onClose={() => setIsWifiModalOpen(false)}

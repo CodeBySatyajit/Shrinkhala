@@ -69,6 +69,7 @@ The backend and frontend strictly follow the ESP32 hardware JSON event format:
 | **List Insert** | `{"type":"insert","id":"C3","after":"B2"}` | Inserts `C3` after `B2` (or `after: null` for HEAD) |
 | **List Remove** | `{"type":"remove","id":"C3"}` | Removes node `C3` and links adjacent pointers |
 | **Snapshot** | `{"type":"snapshot","structure":"queue","items":[{"id":"A1"},{"id":"B2"}]}` | Overwrites state with given items |
+| **Invalid Move / Warning** | `{"type":"warning","title":"INVALID MOVE","message":"Take slot 3 only"}` | Pops up 16x2 LCD warning display with exact LCD error message |
 
 ---
 

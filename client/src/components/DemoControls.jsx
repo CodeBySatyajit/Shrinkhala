@@ -9,7 +9,8 @@ import {
   Layers, 
   ArrowLeftRight, 
   Network, 
-  Sparkles 
+  Sparkles,
+  AlertTriangle 
 } from 'lucide-react';
 
 export const DemoControls = ({
@@ -25,6 +26,7 @@ export const DemoControls = ({
   const [insertAfter, setInsertAfter] = useState('');
   const [relayThroughServer, setRelayThroughServer] = useState(true);
   const [isPlayingAutoDemo, setIsPlayingAutoDemo] = useState(false);
+  const [simulatedInvalidMsg, setSimulatedInvalidMsg] = useState('Take slot 3 only');
 
   // Helper to trigger an event with instant local feedback + WebSocket relay
   const triggerEvent = (event) => {
@@ -312,8 +314,8 @@ export const DemoControls = ({
             <button
               type="button"
               onClick={handlePop}
-              disabled={items.length === 0}
-              className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-rose-600/20 active:scale-98 disabled:opacity-40 disabled:pointer-events-none cursor-pointer select-none"
+              className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-rose-600/20 active:scale-98 cursor-pointer select-none"
+              title={items.length === 0 ? "Stack is empty (clicking will trigger invalid move warning)" : "Pop top item"}
             >
               <Minus className="w-4 h-4 stroke-[3]" />
               POP
@@ -334,8 +336,8 @@ export const DemoControls = ({
             <button
               type="button"
               onClick={handleDequeue}
-              disabled={items.length === 0}
-              className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-rose-600/20 active:scale-98 disabled:opacity-40 disabled:pointer-events-none cursor-pointer select-none"
+              className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-rose-600/20 active:scale-98 cursor-pointer select-none"
+              title={items.length === 0 ? "Queue is empty (clicking will trigger invalid move warning)" : "Dequeue front item"}
             >
               <Minus className="w-4 h-4 stroke-[3]" />
               DEQUEUE (Front)
@@ -421,6 +423,49 @@ export const DemoControls = ({
         >
           <RotateCcw className="w-4 h-4" />
         </button>
+      </div>
+
+      {/* Hardware LCD Invalid Move Simulation */}
+      <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-slate-950/40 -mx-5 -mb-5 p-4 rounded-b-2xl">
+        <div className="flex items-center gap-2 text-xs font-mono text-amber-400">
+          <AlertTriangle className="w-4 h-4 text-rose-400 animate-pulse" />
+          <span className="font-bold uppercase tracking-wider text-[11px] text-slate-300">
+            Hardware LCD Alert Test:
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 flex-1 max-w-md">
+          <select
+            value={simulatedInvalidMsg}
+            onChange={(e) => setSimulatedInvalidMsg(e.target.value)}
+            className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-500"
+          >
+            <option value="Take slot 3 only">Take slot 3 only (Wrong POP)</option>
+            <option value="Take slot 1 only">Take slot 1 only (Wrong DEQUEUE)</option>
+            <option value="Use slot 2">Use slot 2 (Wrong PUSH)</option>
+            <option value="Wrong block">Wrong block (Mismatched RFID)</option>
+            <option value="Track full">Track full (5 slots limit)</option>
+            <option value="Fix error first">Fix error first (Stray/Missing)</option>
+            <option value="Wrong slot">Wrong slot (Duplicate)</option>
+            <option value="Stack is empty">Stack is empty (Underflow)</option>
+            <option value="Queue is empty">Queue is empty (Underflow)</option>
+          </select>
+
+          <button
+            type="button"
+            onClick={() => triggerEvent({
+              type: 'warning',
+              title: 'INVALID MOVE',
+              message: simulatedInvalidMsg,
+              source: 'Demo (Simulated)'
+            })}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 hover:border-rose-500 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer whitespace-nowrap active:scale-98"
+            title="Trigger this invalid move on the visualizer and LCD popup"
+          >
+            <AlertTriangle className="w-3.5 h-3.5" />
+            Test LCD Alert
+          </button>
+        </div>
       </div>
     </div>
   );

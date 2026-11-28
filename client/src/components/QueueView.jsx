@@ -1,85 +1,97 @@
 import React from 'react';
 import { ArrowLeftRight, ArrowLeft, ArrowRight, AlertCircle } from 'lucide-react';
+import { Node3D, PointerArrow3D, themes, CAMERA_PRESETS } from './Node3D';
 
-export const QueueView = ({ items, activeHighlightId }) => {
-  return (
-    <div className="w-full flex flex-col items-center justify-center p-6 min-h-[380px]">
-      <div className="flex items-center gap-2 mb-6 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1.5 rounded-full">
-        <ArrowLeftRight className="w-4 h-4 text-emerald-400" />
-        <span>FIFO (First-In, First-Out) Horizontal Queue</span>
-        <span className="text-slate-400 ml-1">({items.length} items)</span>
+export const QueueView = ({
+  items,
+  activeHighlightId,
+  onUpdateNodeData,
+  camera = CAMERA_PRESETS.iso
+}) => (
+  <div className="w-full flex flex-col items-center justify-center p-6 min-h-[430px]">
+    {/* Title pill */}
+    <div className="flex items-center gap-2 mb-6 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3.5 py-1.5 rounded-full shadow-sm">
+      <ArrowLeftRight className="w-4 h-4 text-emerald-400" />
+      <span>FIFO — 3D Horizontal Queue</span>
+      <span className="text-slate-400 ml-1">({items.length} blocks)</span>
+    </div>
+
+    {items.length === 0 ? (
+      <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-700/60 rounded-2xl w-full max-w-lg h-56 p-6 text-center text-slate-500 bg-slate-900/30">
+        <AlertCircle className="w-10 h-10 mb-2 text-slate-600 animate-pulse" />
+        <p className="font-semibold text-slate-400 text-sm">Queue is Empty</p>
+        <p className="text-xs text-slate-500 mt-1">
+          Send a <code className="text-emerald-400">{'{"type":"enqueue","id":"B1"}'}</code> event.
+        </p>
       </div>
-
-      {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-700/60 rounded-2xl w-full max-w-lg h-56 p-6 text-center text-slate-500 bg-slate-900/30">
-          <AlertCircle className="w-10 h-10 mb-2 text-slate-600 animate-pulse" />
-          <p className="font-semibold text-slate-400 text-sm">Queue is Empty</p>
-          <p className="text-xs text-slate-500 mt-1">
-            Send a <code className="text-emerald-400">{"{\"type\":\"enqueue\",\"id\":\"B1\"}"}</code> event to enqueue.
-          </p>
-        </div>
-      ) : (
-        <div className="w-full flex flex-col items-center max-w-5xl">
-          {/* Header Indicators for FRONT and REAR */}
-          <div className="w-full flex items-center justify-between px-6 mb-3 text-xs font-mono font-bold tracking-wider">
-            {/* FRONT Pointer (Dequeue) */}
-            <div className="flex items-center gap-2 text-rose-400 bg-rose-500/10 border border-rose-500/30 px-3 py-1.5 rounded-xl shadow-sm">
-              <ArrowLeft className="w-4 h-4 animate-bounce-x" />
-              <span>FRONT (Dequeue / Out)</span>
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2 text-slate-500 text-[11px] uppercase tracking-widest">
-              Data Flow Direction ───►
-            </div>
-
-            {/* REAR Pointer (Enqueue) */}
-            <div className="flex items-center gap-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-xl shadow-sm">
-              <span>REAR / BACK (Enqueue / In)</span>
-              <ArrowRight className="w-4 h-4 animate-bounce-x" />
-            </div>
+    ) : (
+      <div className="w-full flex flex-col items-center max-w-6xl">
+        {/* FRONT / REAR Header Markers */}
+        <div className="w-full flex items-center justify-between px-4 sm:px-8 mb-3 text-xs font-mono font-bold tracking-wider">
+          <div className="flex items-center gap-2 text-rose-300 bg-rose-500/15 border border-rose-500/35 px-3 py-1.5 rounded-xl shadow-sm">
+            <ArrowLeft className="w-4 h-4" />
+            <span>FRONT (Dequeue)</span>
           </div>
 
-          {/* Horizontal Queue Pipe Container */}
-          <div className="w-full overflow-x-auto p-4 border-t-4 border-b-4 border-slate-700 bg-slate-950/40 rounded-xl flex items-center justify-start sm:justify-center gap-3 min-h-[140px]">
+          <div className="hidden sm:flex items-center gap-2 text-slate-400 text-[11px] uppercase tracking-widest">
+            FIFO Channel ───►
+          </div>
+
+          <div className="flex items-center gap-2 text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-3 py-1.5 rounded-xl shadow-sm">
+            <span>REAR (Enqueue)</span>
+            <ArrowRight className="w-4 h-4" />
+          </div>
+        </div>
+
+        {/* 3D Queue Conveyor Channel */}
+        <div className="relative w-full overflow-x-auto px-6 py-4 rounded-2xl border border-slate-800 bg-slate-950/50 shadow-inner">
+          {/* Top & Bottom Glowing Channel Rails */}
+          <div
+            className="pointer-events-none absolute left-4 right-4 top-2 h-0.5 rounded-full"
+            style={{ background: 'linear-gradient(90deg, rgba(244,63,94,0.5), rgba(148,163,184,0.2), rgba(16,185,129,0.5))' }}
+          />
+          <div
+            className="pointer-events-none absolute left-4 right-4 bottom-2 h-0.5 rounded-full"
+            style={{ background: 'linear-gradient(90deg, rgba(244,63,94,0.5), rgba(148,163,184,0.2), rgba(16,185,129,0.5))' }}
+          />
+
+          <div className="flex items-center justify-start sm:justify-center min-h-[168px] py-2">
             {items.map((item, idx) => {
               const isFront = idx === 0;
-              const isRear = idx === items.length - 1;
-              const isHighlighted = activeHighlightId === item.id;
+              const isRear  = idx === items.length - 1;
+              const theme   = isFront ? themes.queueFront : isRear ? themes.queueRear : themes.queueMid;
+              const badge   = isFront ? 'FRONT [0]' : isRear ? `REAR [${idx}]` : `[${idx}]`;
+              const side    = isFront ? 'FRONT' : isRear ? 'REAR' : `IDX ${idx}`;
 
               return (
-                <div
-                  key={item.uid || item.id}
-                  className={`
-                    relative flex-shrink-0 flex flex-col items-center justify-center w-28 h-24 rounded-2xl font-mono transition-all duration-300
-                    ${isFront
-                      ? 'bg-gradient-to-br from-rose-600 to-rose-700 text-white shadow-lg shadow-rose-500/25 ring-2 ring-rose-400'
-                      : isRear
-                      ? 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-400'
-                      : 'bg-slate-800 text-slate-100 border border-slate-700 hover:border-slate-600'}
-                    ${item.isEntering ? 'animate-slide-in-right ring-4 ring-emerald-400 scale-105' : ''}
-                    ${item.isExiting ? 'animate-slide-out-left opacity-0 scale-90 ring-4 ring-rose-500' : ''}
-                    ${isHighlighted ? 'ring-4 ring-amber-400 scale-110' : ''}
-                  `}
-                >
-                  {/* Position Badge */}
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-black/30 mb-1">
-                    {isFront ? 'FRONT [0]' : isRear ? `REAR [${idx}]` : `[${idx}]`}
-                  </span>
-
-                  {/* Node ID */}
-                  <span className="text-xl font-bold tracking-wider">{item.id}</span>
-                </div>
+                <React.Fragment key={item.uid || item.id}>
+                  <Node3D
+                    tagId={item.id}
+                    data={item.data}
+                    onSave={onUpdateNodeData}
+                    variant="queue"
+                    theme={theme}
+                    badge={badge}
+                    sideBadge={side}
+                    camera={camera}
+                    isEntering={item.isEntering}
+                    isExiting={item.isExiting}
+                    isHighlighted={activeHighlightId === item.id}
+                    zIndex={items.length - idx}
+                  />
+                  {idx < items.length - 1 && <PointerArrow3D variant="queue" />}
+                </React.Fragment>
               );
             })}
           </div>
-
-          {/* Pipe guide labels */}
-          <div className="w-full flex justify-between px-6 mt-2 text-[10px] font-mono text-slate-500 uppercase">
-            <span>◄ DEQUEUE EXIT</span>
-            <span>ENQUEUE ENTRY ◄</span>
-          </div>
         </div>
-      )}
-    </div>
-  );
-};
+
+        {/* Guide Footer */}
+        <div className="w-full flex justify-between px-6 mt-2.5 text-[10px] font-mono text-slate-500 uppercase tracking-wider">
+          <span>◄ DEQUEUE EXIT</span>
+          <span>ENQUEUE ENTRY ►</span>
+        </div>
+      </div>
+    )}
+  </div>
+);
